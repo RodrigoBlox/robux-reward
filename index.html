@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robux Rewards</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #090909;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    padding: 28px;
+    text-align: center;
+    box-shadow: 0 10px 50px #000;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.logo span {
+    color: #00d084;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+    margin-bottom: 12px;
+}
+
+input:focus {
+    border-color: #00d084;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: #00d084;
+    color: #061b12;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .2s;
+    margin-bottom: 12px;
+}
+
+button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.secondary {
+    background: #252525;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.tabs button {
+    background: #252525;
+    color: #999;
+    margin: 0;
+}
+
+.tabs button.active {
+    background: #00d084;
+    color: #061b12;
+}
+
+.status {
+    padding: 12px;
+    border-radius: 8px;
+    background: #252525;
+    color: #aaa;
+    font-size: 13px;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.status.success {
+    color: #00d084;
+    background: #10271e;
+}
+
+.status.error {
+    color: #ff6565;
+    background: #301616;
+}
+
+.user-info {
+    background: #202020;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 18px;
+    color: #aaa;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.reward {
+    background: #1d1d1d;
+    border: 1px solid #333;
+    border-radius: 13px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.robux {
+    font-size: 45px;
+    font-weight: 900;
+    color: #00d084;
+    margin: 12px 0;
+}
+
+.reward p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.channel {
+    background: #202020;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 18px 0;
+    text-align: left;
+}
+
+.channel strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.channel small {
+    color: #999;
+}
+
+.footer {
+    color: #555;
+    font-size: 11px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">ROBUX <span>REWARDS</span></div>
+
+    <div class="subtitle">
+        Complete tarefas e conquiste recompensas
+    </div>
+
+    <!-- LOGIN E CADASTRO -->
+
+    <section id="authScreen">
+
+        <div class="tabs">
+
+            <button id="loginTab" class="active">
+                Entrar
+            </button>
+
+            <button id="registerTab">
+                Cadastrar
+            </button>
+
+        </div>
+
+        <h2 id="authTitle">Bem-vindo!</h2>
+
+        <p class="description" id="authDescription">
+            Entre na sua conta para acessar as recompensas.
+        </p>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Nome de usuário"
+            maxlength="20"
+            autocomplete="username"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Senha"
+            maxlength="64"
+            autocomplete="current-password"
+        >
+
+        <button id="authButton">
+            Entrar
+        </button>
+
+        <div id="authStatus" class="status hidden"></div>
+
+        <p class="description" style="font-size:11px;margin-top:15px">
+            Não solicitamos seu e-mail. Utilize um nome de usuário
+            exclusivo e uma senha segura.
+        </p>
+
+    </section>
+
+
+    <!-- RECOMPENSA -->
+
+    <section id="rewardScreen" class="hidden">
+
+        <h2>Recompensa disponível!</h2>
+
+        <div id="userInfo" class="user-info"></div>
+
+        <p class="description">
+            Complete a tarefa abaixo para avançar.
+        </p>
+
+        <div class="reward">
+
+            <div class="robux">15 R$</div>
+
+            <p>Recompensa de Robux</p>
+
+        </div>
+
+        <div class="channel">
+
+            <strong>Inscreva-se no canal</strong>
+
+            <small>
+                Conheça o canal RodrigoDevYT.
+            </small>
+
+        </div>
+
+        <button id="youtubeButton">
+            Inscrever-se no YouTube
+        </button>
+
+        <div id="taskStatus" class="status">
+            Aguardando retorno do YouTube...
+        </div>
+
+        <button id="continueButton" class="hidden">
+            Continuar
+        </button>
+
+        <button id="logoutButton" class="secondary">
+            Sair da conta
+        </button>
+
+    </section>
+
+
+    <!-- CONCLUÍDO -->
+
+    <section id="completedScreen" class="hidden">
+
+        <h2>Etapa concluída!</h2>
+
+        <div class="robux">15 R$</div>
+
+        <p class="description">
+            Você concluiu a etapa demonstrativa.
+            A validação da inscrição e a entrega dos Robux
+            serão implementadas posteriormente.
+        </p>
+
+        <div class="status success">
+            Etapa concluída com sucesso!
+        </div>
+
+        <button id="backRewardButton">
+            Voltar
+        </button>
+
+    </section>
+
+
+    <div class="footer">
+        Robux Rewards © 2026
+        <br><br>
+        Não afiliado à Roblox Corporation.
+    </div>
+
+</div>
+
+
+<script type="module">
+
+// ==========================================
+// FIREBASE
+// ==========================================
+
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile,
+    onAuthStateChanged,
+    signOut
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+
+// ==========================================
+// CONFIGURAÇÃO
+// ==========================================
+
+const firebaseConfig = {
+
+    apiKey: "SUA_API_KEY",
+
+    authDomain: "SEU_PROJETO.firebaseapp.com",
+
+    projectId: "SEU_PROJETO",
+
+    storageBucket: "SEU_PROJETO.firebasestorage.app",
+
+    messagingSenderId: "SEU_SENDER_ID",
+
+    appId: "SEU_APP_ID"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+
+// ==========================================
+// ELEMENTOS
+// ==========================================
+
+const authScreen = document.getElementById("authScreen");
+
+const rewardScreen = document.getElementById("rewardScreen");
+
+const completedScreen = document.getElementById("completedScreen");
+
+const usernameInput = document.getElementById("username");
+
+const passwordInput = document.getElementById("password");
+
+const authButton = document.getElementById("authButton");
+
+const authStatus = document.getElementById("authStatus");
+
+let mode = "login";
+
+let currentUser = null;
+
+let youtubeOpened = false;
+
+let youtubeWasHidden = false;
+
+let returnDetected = false;
+
+
+// ==========================================
+// NAVEGAÇÃO
+// ==========================================
+
+function showScreen(screen) {
+
+    authScreen.classList.add("hidden");
+
+    rewardScreen.classList.add("hidden");
+
+    completedScreen.classList.add("hidden");
+
+    screen.classList.remove("hidden");
+
+}
+
+
+// ==========================================
+// MENSAGENS
+// ==========================================
+
+function showStatus(element, message, type = "") {
+
+    element.textContent = message;
+
+    element.className = "status";
+
+    if (type) {
+        element.classList.add(type);
+    }
+
+    element.classList.remove("hidden");
+
+}
+
+
+function getErrorMessage(error) {
+
+    const errors = {
+
+        "auth/email-already-in-use":
+            "Este nome de usuário já está cadastrado.",
+
+        "auth/invalid-credential":
+            "Nome de usuário ou senha incorretos.",
+
+        "auth/weak-password":
+            "A senha precisa ter pelo menos 6 caracteres.",
+
+        "auth/too-many-requests":
+            "Muitas tentativas. Aguarde um pouco.",
+
+        "auth/network-request-failed":
+            "Erro de conexão. Verifique sua internet.",
+
+        "auth/operation-not-allowed":
+            "Ative Email/Password no Firebase.",
+
+        "auth/invalid-email":
+            "Nome de usuário inválido."
+
+    };
+
+    return errors[error.code] ||
+        "Não foi possível realizar a operação.";
+
+}
+
+
+// ==========================================
+// IDENTIFICADOR INTERNO
+// ==========================================
+
+// O usuário não precisa informar e-mail.
+// O Firebase utiliza um identificador interno
+// construído a partir do nome de usuário.
+
+function getInternalEmail(username) {
+
+    return username.toLowerCase() +
+        "@users.robuxrewards.com";
+
+}
+
+
+// ==========================================
+// ALTERNAR LOGIN / CADASTRO
+// ==========================================
+
+document.getElementById("loginTab")
+.addEventListener("click", () => {
+
+    mode = "login";
+
+    updateAuthInterface();
+
+});
+
+
+document.getElementById("registerTab")
+.addEventListener("click", () => {
+
+    mode = "register";
+
+    updateAuthInterface();
+
+});
+
+
+function updateAuthInterface() {
+
+    const loginTab = document.getElementById("loginTab");
+
+    const registerTab = document.getElementById("registerTab");
+
+    if (mode === "login") {
+
+        loginTab.classList.add("active");
+
+        registerTab.classList.remove("active");
+
+        document.getElementById("authTitle").textContent =
+            "Bem-vindo!";
+
+        document.getElementById("authDescription").textContent =
+            "Entre na sua conta para acessar as recompensas.";
+
+        authButton.textContent = "Entrar";
+
+        passwordInput.autocomplete = "current-password";
+
+    } else {
+
+        registerTab.classList.add("active");
+
+        loginTab.classList.remove("active");
+
+        document.getElementById("authTitle").textContent =
+            "Criar conta";
+
+        document.getElementById("authDescription").textContent =
+            "Crie sua conta para começar a ganhar recompensas.";
+
+        authButton.textContent = "Criar conta";
+
+        passwordInput.autocomplete = "new-password";
+
+    }
+
+    authStatus.classList.add("hidden");
+
+}
+
+
+// ==========================================
+// CADASTRO E LOGIN
+// ==========================================
+
+authButton.addEventListener("click", async () => {
+
+    const username = usernameInput.value.trim();
+
+    const password = passwordInput.value;
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+
+        showStatus(
+            authStatus,
+            "Use de 3 a 20 caracteres: letras, números ou _.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    if (password.length < 6) {
+
+        showStatus(
+            authStatus,
+            "A senha precisa ter pelo menos 6 caracteres.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const internalEmail = getInternalEmail(username);
+
+    authButton.disabled = true;
+
+    authButton.textContent = "Aguarde...";
+
+    try {
+
+        if (mode === "register") {
+
+            const result =
+                await createUserWithEmailAndPassword(
+                    auth,
+                    internalEmail,
+                    password
+                );
+
+            await updateProfile(result.user, {
+                displayName: username
+            });
+
+        } else {
+
+            await signInWithEmailAndPassword(
+                auth,
+                internalEmail,
+                password
+            );
+
+        }
+
+    } catch (error) {
+
+        showStatus(
+            authStatus,
+            getErrorMessage(error),
+            "error"
+        );
+
+    } finally {
+
+        authButton.disabled = false;
+
+        authButton.textContent =
+            mode === "login" ? "Entrar" : "Criar conta";
+
+    }
+
+});
+
+
+// ==========================================
+// AUTENTICAÇÃO
+// ==========================================
+
+onAuthStateChanged(auth, user => {
+
+    currentUser = user;
+
+    if (!user) {
+
+        showScreen(authScreen);
+
+        return;
+
+    }
+
+    document.getElementById("userInfo").textContent =
+        "Conectado como: " + user.displayName;
+
+    showScreen(rewardScreen);
+
+    if (
+        sessionStorage.getItem("youtubeReturn") === "true"
+    ) {
+
+        returnDetected = true;
+
+        unlockContinue();
+
+    }
+
+});
+
+
+// ==========================================
+// YOUTUBE
+// ==========================================
+
+document.getElementById("youtubeButton")
+.addEventListener("click", () => {
+
+    youtubeOpened = true;
+
+    youtubeWasHidden = false;
+
+    returnDetected = false;
+
+    document.getElementById("continueButton")
+        .classList.add("hidden");
+
+    sessionStorage.removeItem("youtubeReturn");
+
+    document.getElementById("taskStatus").textContent =
+        "Aguardando retorno do YouTube...";
+
+    window.open(
+        "https://youtube.com/@rodrigodevyt?si=tFwpmrCoKCqoc4xq",
+        "_blank"
+    );
+
+});
+
+
+// ==========================================
+// DETECTAR RETORNO
+// ==========================================
+
+document.addEventListener("visibilitychange", () => {
+
+    if (
+        youtubeOpened &&
+        document.visibilityState === "hidden"
+    ) {
+
+        youtubeWasHidden = true;
+
+    }
+
+    if (
+        youtubeOpened &&
+        youtubeWasHidden &&
+        document.visibilityState === "visible"
+    ) {
+
+        detectReturn();
+
+    }
+
+});
+
+
+window.addEventListener("focus", () => {
+
+    if (youtubeOpened && youtubeWasHidden) {
+
+        detectReturn();
+
+    }
+
+});
+
+
+function detectReturn() {
+
+    if (returnDetected) return;
+
+    returnDetected = true;
+
+    youtubeOpened = false;
+
+    sessionStorage.setItem(
+        "youtubeReturn",
+        "true"
+    );
+
+    unlockContinue();
+
+}
+
+
+// ==========================================
+// LIBERAR CONTINUAÇÃO
+// ==========================================
+
+function unlockContinue() {
+
+    document.getElementById("taskStatus").textContent =
+        "Retorno detectado! Próxima etapa liberada.";
+
+    document.getElementById("taskStatus")
+        .className = "status success";
+
+    document.getElementById("continueButton")
+        .classList.remove("hidden");
+
+}
+
+
+document.getElementById("continueButton")
+.addEventListener("click", () => {
+
+    if (!returnDetected) return;
+
+    showScreen(completedScreen);
+
+});
+
+
+// ==========================================
+// VOLTAR
+// ==========================================
+
+document.getElementById("backRewardButton")
+.addEventListener("click", () => {
+
+    showScreen(rewardScreen);
+
+});
+
+
+// ==========================================
+// SAIR
+// ==========================================
+
+document.getElementById("logoutButton")
+.addEventListener("click", async () => {
+
+    try {
+
+        await signOut(auth);
+
+        sessionStorage.removeItem("youtubeReturn");
+
+        sessionStorage.removeItem("youtubeOpened");
+
+        youtubeOpened = false;
+
+        youtubeWasHidden = false;
+
+        returnDetected = false;
+
+        usernameInput.value = "";
+
+        passwordInput.value = "";
+
+    } catch (error) {
+
+        alert(getErrorMessage(error));
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
